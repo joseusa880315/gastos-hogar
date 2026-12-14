@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f7a55" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Registra y controla los gastos de tu hogar por módulos." />
+  <title>Gastos del Hogar</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V21h14V9.5"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Mi Hogar</span>
+          <span class="brand-sub">Control de gastos</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Principal">
+        <button class="nav-item active" data-view="resumen">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span class="nav-label">Resumen</span>
+        </button>
+        <button class="nav-item" data-view="registrar">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span>
+          <span class="nav-label">Registrar</span>
+        </button>
+        <button class="nav-item" data-view="historial">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+          <span class="nav-label">Historial</span>
+        </button>
+        <button class="nav-item" data-view="modulos">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 5.5h7v7h-7zM13.5 5.5h7v7h-7zM3.5 15.5h7v3h-7zM13.5 15.5h7v3h-7z"/></svg></span>
+          <span class="nav-label">Por módulo</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p class="sidebar-foot-label">Este mes</p>
+        <p class="sidebar-foot-value" id="sidebarMonthTotal">$0</p>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div>
+            <p class="topbar-greeting" id="greetingText">Buenos días</p>
+            <h1 class="topbar-title" id="viewTitle">Resumen</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="month-picker">
+            <label class="sr-only" for="monthFilter">Mes</label>
+            <input type="month" id="monthFilter" class="month-input" />
+          </div>
+          <button class="btn-primary btn-compact" id="quickAddBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Nuevo gasto</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- RESUMEN -->
+        <section class="view active" id="view-resumen">
+          <div class="stats-grid">
+            <article class="stat-card stat-card-accent">
+              <div class="stat-card-top">
+                <span class="stat-label">Total del mes</span>
+                <span class="stat-badge" id="statMonthBadge">—</span>
+              </div>
+              <p class="stat-value" id="statMonthTotal">$0</p>
+              <p class="stat-meta" id="statMonthMeta">0 movimientos</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Gasto de hoy</span>
+                <span class="stat-icon stat-icon-soft" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+              </div>
+              <p class="stat-value" id="statTodayTotal">$0</p>
+              <p class="stat-meta" id="statTodayMeta">0 movimientos</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Promedio diario</span>
+                <span class="stat-icon stat-icon-warm" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 16V9M12 16V5M17 16v-7"/></svg>
+                </span>
+              </div>
+              <p class="stat-value" id="statDailyAvg">$0</p>
+              <p class="stat-meta">En el mes seleccionado</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Módulo con más gasto</span>
+                <span class="stat-icon stat-icon-rose" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 7l7-4 7 4M5 7v4c0 5 7 8 7 8s7-3 7-8V7"/></svg>
+                </span>
+              </div>
+              <p class="stat-value stat-value-small" id="statTopModule">—</p>
+              <p class="stat-meta" id="statTopModuleAmount">Sin datos</p>
+            </article>
+          </div>
+
+          <div class="panel-grid">
+            <article class="panel panel-wide">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Gasto por módulo</h2>
+                  <p class="panel-sub">Distribución del mes seleccionado</p>
+                </div>
+              </div>
+              <div class="chart-wrap" id="categoryChart">
+                <div class="empty-chart" id="emptyChart">
+                  <div class="empty-chart-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19h16M7 16V9M12 16V5M17 16v-7"/></svg>
+                  </div>
+                  <p>Aún no hay gastos este mes.</p>
+                  <button class="btn-secondary btn-small" id="emptyChartAdd">Registrar el primero</button>
+                </div>
+                <div class="bar-chart" id="barChart" aria-label="Gráfico de gastos por módulo" role="img"></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Últimos movimientos</h2>
+                  <p class="panel-sub">Lo más reciente</p>
+                </div>
+                <button class="link-btn" data-goto="historial">Ver todo</button>
+              </div>
+              <ul class="recent-list" id="recentList"></ul>
+              <div class="empty-inline" id="emptyRecent">No hay movimientos todavía.</div>
+            </article>
+          </div>
+        </section>
+        <!-- REGISTRAR -->
+        <section class="view" id="view-registrar">
+          <div class="panel form-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Registrar gasto</h2>
+                <p class="panel-sub">Anota un gasto en el módulo que corresponda</p>
+              </div>
+            </div>
+            <form id="expenseForm" class="expense-form" novalidate>
+              <input type="hidden" id="expenseId" />
+              <div class="form-grid">
+                <div class="field">
+                  <label for="amount">Monto <span class="req">*</span></label>
+                  <div class="input-affix">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" required inputmode="decimal" />
+                  </div>
+                  <p class="field-error" id="err-amount"></p>
+                </div>
+                <div class="field">
+                  <label for="category">Módulo / categoría <span class="req">*</span></label>
+                  <select id="category" required></select>
+                  <p class="field-error" id="err-category"></p>
+                </div>
+                <div class="field">
+                  <label for="date">Fecha <span class="req">*</span></label>
+                  <input type="date" id="date" required />
+                  <p class="field-error" id="err-date"></p>
+                </div>
+                <div class="field">
+                  <label for="payment">Método de pago</label>
+                  <select id="payment">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Tarjeta de débito">Tarjeta de débito</option>
+                    <option value="Tarjeta de crédito">Tarjeta de crédito</option>
+                    <option value="Transferencia">Transferencia</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+                <div class="field field-full">
+                  <label for="description">Descripción <span class="req">*</span></label>
+                  <input type="text" id="description" maxlength="80" placeholder="Ej. Compra del supermercado, recibo de luz..." required />
+                  <p class="field-error" id="err-description"></p>
+                </div>
+                <div class="field field-full">
+                  <label for="notes">Nota (opcional)</label>
+                  <textarea id="notes" rows="3" maxlength="200" placeholder="Detalle adicional..."></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn-ghost" id="cancelEditBtn" style="display:none;">Cancelar edición</button>
+                <button type="submit" class="btn-primary" id="saveExpenseBtn">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h12l2 2v12H5z"/><path d="M9 5h6v4H9zM9 17h6"/></svg>
+                  <span id="saveExpenseLabel">Guardar gasto</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- HISTORIAL -->
+        <section class="view" id="view-historial">
+          <div class="panel">
+            <div class="panel-head panel-head-wrap">
+              <div>
+                <h2 class="panel-title">Historial de gastos</h2>
+                <p class="panel-sub" id="historySubtitle">Todos los movimientos del mes</p>
+              </div>
+              <div class="filters">
+                <label class="sr-only" for="filterCategory">Filtrar por módulo</label>
+                <select id="filterCategory" class="filter-select">
+                  <option value="all">Todos los módulos</option>
+                </select>
+                <label class="sr-only" for="searchInput">Buscar</label>
+                <div class="search-wrap">
+                  <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  <input type="search" id="searchInput" class="search-input" placeholder="Buscar..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="history-summary" id="historySummary">
+              <span id="historyCount">0 movimientos</span>
+              <span class="history-summary-total" id="historyTotal">Total: </span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="expense-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Descripción</th>
+                    <th>Módulo</th>
+                    <th>Método</th>
+                    <th class="th-amount">Monto</th>
+                    <th class="th-actions">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="expenseTableBody"></tbody>
+              </table>
+              <div class="empty-state" id="emptyHistory">
+                <div class="empty-state-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1"/><path d="M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2"/><path d="M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.5-1.5"/></svg>
+                </div>
+                <h3>No hay gastos registrados</h3>
+                <p>Cuando registres un gasto, aparecerá aquí.</p>
+                <button class="btn-primary btn-small" id="emptyHistoryAdd">Registrar gasto</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULOS -->
+        <section class="view" id="view-modulos">
+          <div class="panel-head panel-head-inline">
+            <div>
+              <h2 class="panel-title">Gastos por módulo</h2>
+              <p class="panel-sub">Toca un módulo para ver sus movimientos del mes</p>
+            </div>
+          </div>
+          <div class="modules-grid" id="modulesGrid"></div>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <p>Gastos del Hogar · Tus datos se guardan en este dispositivo</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true" aria-label="Menú">
+      <div class="drawer-head">
+        <div class="brand brand-drawer">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Mi Hogar</span>
+            <span class="brand-sub">Control de gastos</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="drawerClose" aria-label="Cerrar menú">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Navegación móvil">
+        <button class="drawer-item active" data-view="resumen">Resumen</button>
+        <button class="drawer-item" data-view="registrar">Registrar gasto</button>
+        <button class="drawer-item" data-view="historial">Historial</button>
+        <button class="drawer-item" data-view="modulos">Por módulo</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div class="modal-overlay" id="confirmModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4M12 16h.01"/><path d="M10 3h4l1 2h4v2H5V5h4l1-2z"/><path d="M7 7l1 12h8l1-12"/></svg>
+      </div>
+      <h3 id="confirmTitle">Eliminar gasto</h3>
+      <p id="confirmMessage">¿Seguro que quieres eliminar este gasto? Esta acción no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="confirmCancel">Cancelar</button>
+        <button class="btn-danger" id="confirmOk">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module detail modal -->
+  <div class="modal-overlay" id="moduleModal" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="moduleModalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow">Módulo</p>
+          <h3 id="moduleModalTitle">Módulo</h3>
+          <p class="modal-sub" id="moduleModalSub"></p>
+        </div>
+        <button class="icon-btn" id="moduleModalClose" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <ul class="module-detail-list" id="moduleDetailList"></ul>
+      <div class="empty-inline" id="moduleDetailEmpty">No hay gastos en este módulo este mes.</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
